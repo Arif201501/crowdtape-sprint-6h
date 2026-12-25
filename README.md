@@ -30,9 +30,11 @@ Deterministic paper-trading bot for the make.fun
   win rate 54.9%, max drawdown 0.50%, guardrails met.
 - **At 2x fees: +0.368612 SOL.** 90% interval +0.243 .. +0.884 SOL;
   without the 3 best coins +0.36 SOL.
-- Stress (`grade-local --stress 8`): reported in the commit history /
-  STRATEGY.md once run; rebuilt copies break tape continuity and are a
-  spread warning, not a forecast of the continuous final window.
+- Stress (`grade-local --stress 8`): median -0.06 SOL, p10 -0.25,
+  p90 +0.19; 4 of 8 rebuilt copies lost money and the dev score sits
+  above all 8 (both kit warnings fire). Rebuilt copies break tape
+  continuity, so this is a spread warning — the dev score leans on this
+  window's coins — not a forecast of the continuous final window.
 
 ## Layout
 

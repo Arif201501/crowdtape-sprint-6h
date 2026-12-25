@@ -79,8 +79,11 @@ in its pinned Python 3.13 image. Scores below are the kit's own report.
   TP+15/trail5 +0.462 at stake 0.25 -> stake 0.5 + lane-A buyers >= 12
   = +0.561. TP +50% scored -0.118 and TP +10% scored +0.329, so the exit
   choice is a plateau, not a spike.
-- Stress copies: see README (kit `--stress 8`); rebuilt-block copies break
-  tape continuity, so they are a spread warning, not a forecast.
+- Stress (kit `--stress 8`): median -0.06 SOL, p10 -0.25, p90 +0.19;
+  4 of 8 rebuilt copies lost money, dev score above all 8, both kit
+  warnings fire. Rebuilt-block copies break tape continuity, so they are
+  a spread warning, not a forecast — but they do say the dev number leans
+  on this window's particular coins.
 
 ## Honest limits
 
