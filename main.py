@@ -17,11 +17,11 @@ import makefun_bot  # noqa: E402
 SOL = makefun_bot.LAMPORTS_PER_SOL
 
 # --- sizing -------------------------------------------------------------
-MAIN_STAKE = int(0.20 * SOL)      # target main buy; the 1%-of-reserve cap binds below 25 SOL reserve
+MAIN_STAKE = int(0.50 * SOL)      # target main buy; the 1%-of-reserve cap binds below 50 SOL reserve
 MAIN_MIN_BUY = int(0.05 * SOL)    # below this the trade cannot matter; skip
 PROBE_STAKE = int(0.012 * SOL)    # guardrail round trip (>= 0.01 SOL) with headroom
-MAX_EXPOSURE = int(1.25 * SOL)    # open cost + pending buys, all lanes
-BUY_SLIPPAGE_BPS = 1500
+MAX_EXPOSURE = int(2.50 * SOL)    # open cost + pending buys, all lanes
+BUY_SLIPPAGE_BPS = 2500
 SELL_SLIPPAGE_BPS = 3000          # exits must fill even into a dump
 
 # --- guardrail pacing ---------------------------------------------------
@@ -34,7 +34,7 @@ PACE_PER_HOUR = 5.0               # +5/hour -> 24 by hour 4, 28 by hour 4.8
 # --- lane A: clean crowd, young coin ------------------------------------
 A_MAX_AGE_SEC = 1800
 A_MIN_TRADES = 10
-A_MIN_BUYERS = 15                 # distinct non-creator buyers, lifetime
+A_MIN_BUYERS = 12                 # distinct non-creator buyers, lifetime
 A_MAX_SELL_SHARE = 0.03           # sell volume / buy volume, lifetime
 A_MIN_RESERVE = 8.0               # SOL real reserve (cap then allows >= 0.05)
 A_MAX_RESERVE = 45.0
@@ -60,9 +60,9 @@ P_MIN_RESERVE = 2.0
 P_MAX_BIRTH_RATIO = 5.0
 
 # --- exits ----------------------------------------------------------------
-TP_RATIO = 1.35                   # main take-profit
-TRAIL_ARM = 1.15                  # trailing stop arms here
-TRAIL_DROP = 0.08                 # ...and exits 12% below the peak
+TP_RATIO = 1.15                   # main take-profit
+TRAIL_ARM = 1.08                  # trailing stop arms here
+TRAIL_DROP = 0.05                 # ...and exits 5% below the peak
 SL_RATIO = 0.92                   # main stop-loss
 FADE_FLOW5 = -0.30                # net outflow (SOL/5min) = crowd leaving
 TIME_STOP_SEC = 1800              # 45 min without +5% -> leave
