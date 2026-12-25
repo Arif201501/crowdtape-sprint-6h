@@ -17,7 +17,7 @@ import makefun_bot  # noqa: E402
 SOL = makefun_bot.LAMPORTS_PER_SOL
 
 # --- sizing -------------------------------------------------------------
-MAIN_STAKE = int(0.25 * SOL)      # target main buy; the 1%-of-reserve cap binds below 25 SOL reserve
+MAIN_STAKE = int(0.20 * SOL)      # target main buy; the 1%-of-reserve cap binds below 25 SOL reserve
 MAIN_MIN_BUY = int(0.05 * SOL)    # below this the trade cannot matter; skip
 PROBE_STAKE = int(0.012 * SOL)    # guardrail round trip (>= 0.01 SOL) with headroom
 MAX_EXPOSURE = int(1.25 * SOL)    # open cost + pending buys, all lanes
@@ -34,12 +34,12 @@ PACE_PER_HOUR = 5.0               # +5/hour -> 24 by hour 4, 28 by hour 4.8
 # --- lane A: clean crowd, young coin ------------------------------------
 A_MAX_AGE_SEC = 1800
 A_MIN_TRADES = 10
-A_MIN_BUYERS = 10                 # distinct non-creator buyers, lifetime
-A_MAX_SELL_SHARE = 0.05           # sell volume / buy volume, lifetime
-A_MIN_RESERVE = 5.0               # SOL real reserve (cap then allows >= 0.05)
+A_MIN_BUYERS = 15                 # distinct non-creator buyers, lifetime
+A_MAX_SELL_SHARE = 0.03           # sell volume / buy volume, lifetime
+A_MIN_RESERVE = 8.0               # SOL real reserve (cap then allows >= 0.05)
 A_MAX_RESERVE = 45.0
 A_MAX_BIRTH_RATIO = 4.0           # price vs birth price (< +300%)
-A_MIN_FLOW5 = 0.5                 # net SOL inflow, last 5 minutes
+A_MIN_FLOW5 = 1.0                 # net SOL inflow, last 5 minutes
 
 # --- lane B: confirmed momentum, mature coin ----------------------------
 B_MIN_AGE_SEC = 180
@@ -60,12 +60,12 @@ P_MIN_RESERVE = 2.0
 P_MAX_BIRTH_RATIO = 5.0
 
 # --- exits ----------------------------------------------------------------
-TP_RATIO = 1.60                   # main take-profit
-TRAIL_ARM = 1.25                  # trailing stop arms here
-TRAIL_DROP = 0.12                 # ...and exits 12% below the peak
-SL_RATIO = 0.90                   # main stop-loss
+TP_RATIO = 1.35                   # main take-profit
+TRAIL_ARM = 1.15                  # trailing stop arms here
+TRAIL_DROP = 0.08                 # ...and exits 12% below the peak
+SL_RATIO = 0.92                   # main stop-loss
 FADE_FLOW5 = -0.30                # net outflow (SOL/5min) = crowd leaving
-TIME_STOP_SEC = 2700              # 45 min without +5% -> leave
+TIME_STOP_SEC = 1800              # 45 min without +5% -> leave
 HARD_TIME_SEC = 3 * 3600
 PROBE_TP = 1.08
 PROBE_SL = 0.94
